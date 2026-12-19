@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aws-lakehouse-terraform-etl"
+version = "0.1.0"
+description = "Local-first AWS S3 Medallion Lakehouse with Terraform, KMS, IAM, Glue, DuckDB, and LocalStack"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "boto3>=1.35.0",
+    "duckdb>=1.1.0",
+    "pyarrow>=17.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+lakehouse-generate = "lakehouse.generate:main"
+lakehouse-ingest = "lakehouse.ingest:main"
+lakehouse-transform = "lakehouse.transform:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "integration: tests that require a running LocalStack container",
+]

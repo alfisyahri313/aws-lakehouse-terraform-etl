@@ -1,0 +1,13 @@
+# Copy to aws.tfvars (gitignored) and adjust for your AWS account.
+# S3 bucket names are globally unique, so always set a unique bucket_prefix.
+
+use_localstack        = false
+environment           = "dev"
+aws_region            = "us-east-1"
+bucket_prefix         = "your-org-dev-"
+force_destroy_buckets = false
+
+raw_ia_transition_days      = 30
+raw_glacier_transition_days = 90
+bronze_ia_transition_days   = 60
+kms_deletion_window_days    = 14

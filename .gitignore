@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local generated data
+data/
+*.parquet
+*.jsonl
+
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/crash.log
+terraform/aws.tfvars
+terraform/backend.tf
+terraform/override.tf
+
+# Environment & OS
+.env
+.DS_Store
+Thumbs.db
